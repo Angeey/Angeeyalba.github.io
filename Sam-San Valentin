@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Para Sam 💖</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Arial', sans-serif;
+      overflow: hidden;
+    }
+
+    .start-screen {
+      text-align: center;
+      color: white;
+      cursor: pointer;
+      animation: pulse 2s infinite;
+    }
+
+    .start-screen h1 {
+      font-size: 32px;
+    }
+
+    .card {
+      display: none;
+      background: white;
+      padding: 35px;
+      border-radius: 25px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+      animation: float 3s ease-in-out infinite;
+      max-width: 380px;
+    }
+
+    h1 {
+      color: #ff4d6d;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #444;
+      font-size: 18px;
+      line-height: 1.5;
+    }
+
+    .bears {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin: 20px 0;
+    }
+
+    .bears img {
+      width: 100px;
+    }
+
+    .buttons {
+      margin-top: 25px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    button {
+      padding: 14px 28px;
+      font-size: 18px;
+      border-radius: 30px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    #yes {
+      background: #ff4d6d;
+      color: white;
+    }
+
+    #yes:hover {
+      transform: scale(1.1);
+    }
+
+    #no {
+      background: #ddd;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); opacity: 0.8; }
+      50% { transform: scale(1.05); opacity: 1; }
+      100% { transform: scale(1); opacity: 0.8; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- 🎵 AUDIO -->
+  <audio id="music" loop>
+    <source src="daylight.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- PANTALLA INICIAL -->
+  <div class="start-screen" onclick="startLove()">
+    <h1>💖 Toca para comenzar 💖</h1>
+    <p>(prometo que vale la pena)</p>
+  </div>
+
+  <!-- TARJETA -->
+  <div class="card" id="card">
+    <h1>Sam 💖</h1>
+
+    <p>
+      Desde que llegaste, todo se siente más bonito…<br>
+      las risas, los silencios y hasta los días normales.
+    </p>
+
+    <p>
+      Así que dime…<br>
+      <strong>¿Quieres ser mi San Valentín? 💌✨</strong>
+    </p>
+
+    <div class="bears">
+      <img src="https://i.imgur.com/4AiXzf8.png" alt="Bubu">
+      <img src="https://i.imgur.com/Z7AzH2c.png" alt="Dudu">
+    </div>
+
+    <div class="buttons">
+      <button id="yes" onclick="yes()">Sí 💘</button>
+      <button id="no" onmouseover="moveNo()">No 🙃</button>
+    </div>
+  </div>
+
+  <script>
+    function startLove() {
+      document.querySelector('.start-screen').style.display = 'none';
+      document.getElementById('card').style.display = 'block';
+      document.getElementById('music').play();
+    }
+
+    function yes() {
+      document.body.innerHTML = `
+        <div style="
+          background: linear-gradient(135deg, #ff758c, #ff7eb3);
+          height: 100vh;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          color: white;
+          text-align: center;
+        ">
+          <h1 style="font-size: 38px;">Ahora todo se siente como Daylight ☀️💖</h1>
+          <p style="font-size: 22px;">Gracias por elegirnos 🐻🐼✨</p>
+          <img src="https://i.imgur.com/4AiXzf8.png" width="120">
+          <img src="https://i.imgur.com/Z7AzH2c.png" width="120">
+        </div>
+      `;
+    }
+
+    function moveNo() {
+      const noBtn = document.getElementById("no");
+      const x = Math.random() * 300 - 150;
+      const y = Math.random() * 300 - 150;
+      noBtn.style.transform = translate(${x}px, ${y}px);
+    }
+  </script>
+
+</body>
+</html>
